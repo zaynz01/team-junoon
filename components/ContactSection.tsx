@@ -4,18 +4,18 @@ import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-// The premium SVG Blueprint visualizing Sponsor Zones
-const ChassisWireframe = () => (
-  <svg viewBox="0 0 400 800" className="w-full h-auto max-w-[280px] mx-auto overflow-visible drop-shadow-2xl">
+// Minimalist CAD Wireframe visualizing Sponsor Zones
+const ChassisWireframe = ({ selectedZone, onSelectZone }: { selectedZone: string; onSelectZone: (zone: string) => void }) => (
+  <svg viewBox="0 0 400 800" className="w-full h-auto max-w-[280px] mx-auto overflow-visible">
     <defs>
       <linearGradient id="laserFade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#ef4444" stopOpacity="0.8" />
-        <stop offset="100%" stopColor="#ef4444" stopOpacity="0" />
+        <stop offset="0%" stopColor="#dc2626" stopOpacity="0.6" />
+        <stop offset="100%" stopColor="#dc2626" stopOpacity="0" />
       </linearGradient>
     </defs>
     
     {/* Grid / Scale lines behind */}
-    <g stroke="rgba(255,255,255,0.05)" strokeWidth="1">
+    <g stroke="rgba(255,255,255,0.04)" strokeWidth="1">
       {[...Array(17)].map((_, i) => (
         <line key={`h-${i}`} x1="0" y1={i * 50} x2="400" y2={i * 50} />
       ))}
@@ -36,8 +36,8 @@ const ChassisWireframe = () => (
       <line x1="220" y1="220" x2="300" y2="240" />
       <line x1="220" y1="260" x2="300" y2="250" />
       {/* Front Wheels */}
-      <rect x="70" y="190" width="30" height="90" rx="4" />
-      <rect x="300" y="190" width="30" height="90" rx="4" />
+      <rect x="70" y="190" width="30" height="90" rx="2" />
+      <rect x="300" y="190" width="30" height="90" rx="2" />
       {/* Halo / Cockpit */}
       <path d="M 170 300 C 170 280, 230 280, 230 300 L 230 450 C 230 480, 170 480, 170 450 Z" />
       {/* Sidepods */}
@@ -51,69 +51,146 @@ const ChassisWireframe = () => (
       <line x1="210" y1="560" x2="290" y2="580" />
       <line x1="210" y1="590" x2="290" y2="590" />
       {/* Rear Wheels */}
-      <rect x="70" y="530" width="40" height="100" rx="4" />
-      <rect x="290" y="530" width="40" height="100" rx="4" />
+      <rect x="70" y="530" width="40" height="100" rx="2" />
+      <rect x="290" y="530" width="40" height="100" rx="2" />
       {/* Rear Wing */}
       <path d="M 130 630 L 270 630 L 280 680 L 120 680 Z" />
     </g>
 
-    {/* SPONSOR ZONES */}
-    <g className="animate-[pulse_3s_ease-in-out_infinite]">
+    {/* SPONSOR ZONES - RAW PIT WALL OVERLAY */}
+    <g className="cursor-pointer">
       {/* Nose (Zone A) */}
-      <rect x="187" y="150" width="26" height="80" fill="rgba(220,38,38,0.15)" stroke="#dc2626" strokeWidth="1" strokeDasharray="2 2" />
-      <text x="200" y="195" fill="#ef4444" fontSize="16" fontFamily="monospace" textAnchor="middle" fontWeight="bold">A</text>
+      <g onClick={() => onSelectZone("Zone A (Nose Cone)")}>
+        <rect
+          x="187"
+          y="150"
+          width="26"
+          height="80"
+          fill={selectedZone.includes("Zone A") || selectedZone.includes("Title Partner") ? "rgba(220,38,38,0.3)" : "rgba(220,38,38,0.08)"}
+          stroke="#dc2626"
+          strokeWidth={selectedZone.includes("Zone A") ? "2" : "1"}
+          strokeDasharray={selectedZone.includes("Zone A") ? "none" : "2 2"}
+          className="transition-all duration-200"
+        />
+        <text x="200" y="195" fill={selectedZone.includes("Zone A") ? "#ffffff" : "#dc2626"} fontSize="14" fontFamily="monospace" textAnchor="middle" fontWeight="bold">A</text>
+      </g>
       
       {/* Sidepods (Zone B) */}
-      <rect x="145" y="350" width="20" height="120" fill="rgba(220,38,38,0.15)" stroke="#dc2626" strokeWidth="1" strokeDasharray="2 2" />
-      <text x="155" y="415" fill="#ef4444" fontSize="16" fontFamily="monospace" textAnchor="middle" fontWeight="bold">B</text>
-      
-      <rect x="235" y="350" width="20" height="120" fill="rgba(220,38,38,0.15)" stroke="#dc2626" strokeWidth="1" strokeDasharray="2 2" />
-      <text x="245" y="415" fill="#ef4444" fontSize="16" fontFamily="monospace" textAnchor="middle" fontWeight="bold">B</text>
+      <g onClick={() => onSelectZone("Zone B (Sidepods)")}>
+        <rect
+          x="145"
+          y="350"
+          width="20"
+          height="120"
+          fill={selectedZone.includes("Zone B") || selectedZone.includes("Title Partner") ? "rgba(220,38,38,0.3)" : "rgba(220,38,38,0.08)"}
+          stroke="#dc2626"
+          strokeWidth={selectedZone.includes("Zone B") ? "2" : "1"}
+          strokeDasharray={selectedZone.includes("Zone B") ? "none" : "2 2"}
+          className="transition-all duration-200"
+        />
+        <text x="155" y="415" fill={selectedZone.includes("Zone B") ? "#ffffff" : "#dc2626"} fontSize="14" fontFamily="monospace" textAnchor="middle" fontWeight="bold">B</text>
+        
+        <rect
+          x="235"
+          y="350"
+          width="20"
+          height="120"
+          fill={selectedZone.includes("Zone B") || selectedZone.includes("Title Partner") ? "rgba(220,38,38,0.3)" : "rgba(220,38,38,0.08)"}
+          stroke="#dc2626"
+          strokeWidth={selectedZone.includes("Zone B") ? "2" : "1"}
+          strokeDasharray={selectedZone.includes("Zone B") ? "none" : "2 2"}
+          className="transition-all duration-200"
+        />
+        <text x="245" y="415" fill={selectedZone.includes("Zone B") ? "#ffffff" : "#dc2626"} fontSize="14" fontFamily="monospace" textAnchor="middle" fontWeight="bold">B</text>
+      </g>
 
       {/* Rear Wing (Zone C) */}
-      <rect x="140" y="640" width="120" height="30" fill="rgba(220,38,38,0.15)" stroke="#dc2626" strokeWidth="1" strokeDasharray="2 2" />
-      <text x="200" y="660" fill="#ef4444" fontSize="16" fontFamily="monospace" textAnchor="middle" fontWeight="bold">C</text>
+      <g onClick={() => onSelectZone("Zone C (Rear Wing)")}>
+        <rect
+          x="140"
+          y="640"
+          width="120"
+          height="30"
+          fill={selectedZone.includes("Zone C") || selectedZone.includes("Title Partner") ? "rgba(220,38,38,0.3)" : "rgba(220,38,38,0.08)"}
+          stroke="#dc2626"
+          strokeWidth={selectedZone.includes("Zone C") ? "2" : "1"}
+          strokeDasharray={selectedZone.includes("Zone C") ? "none" : "2 2"}
+          className="transition-all duration-200"
+        />
+        <text x="200" y="660" fill={selectedZone.includes("Zone C") ? "#ffffff" : "#dc2626"} fontSize="14" fontFamily="monospace" textAnchor="middle" fontWeight="bold">C</text>
+      </g>
     </g>
     
     {/* Scanning Laser Line Effect */}
-    <line x1="0" y1="0" x2="400" y2="0" stroke="url(#laserFade)" strokeWidth="8" opacity="0.6">
-      <animate attributeName="y1" values="-100;900;-100" dur="5s" repeatCount="indefinite" />
-      <animate attributeName="y2" values="-100;900;-100" dur="5s" repeatCount="indefinite" />
+    <line x1="0" y1="0" x2="400" y2="0" stroke="url(#laserFade)" strokeWidth="4" opacity="0.4">
+      <animate attributeName="y1" values="-100;900;-100" dur="6s" repeatCount="indefinite" />
+      <animate attributeName="y2" values="-100;900;-100" dur="6s" repeatCount="indefinite" />
     </line>
   </svg>
 );
 
-// High-end Terminal Input
-const TerminalInput = ({ id, label, num, type = "text" }: any) => (
-  <div className="flex flex-col gap-2 group">
-    <div className="flex items-center gap-3 pl-1">
-      <span className="font-[family-name:var(--font-data)] text-[9px] text-zinc-600 tracking-widest">{num}</span>
-      <label htmlFor={id} className="font-[family-name:var(--font-heading)] text-[10px] tracking-[0.2em] uppercase text-zinc-400 group-focus-within:text-red-500 transition-colors">
-        {label}
-      </label>
+// Pure Pit-Wall Brutalist Input Bay
+interface BrutalistInputProps {
+  id: string;
+  name?: string;
+  label: string;
+  code: string;
+  placeholder: string;
+  type?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  required?: boolean;
+}
+
+const BrutalistInput = ({ id, name, label, code, placeholder, type = "text", value, onChange, required = true }: BrutalistInputProps) => (
+  <div className="flex flex-col gap-1.5 group">
+    {/* Brutalist Label Header */}
+    <div className="flex items-center justify-between px-0.5">
+      <div className="flex items-center gap-2">
+        <span className="font-[family-name:var(--font-data)] text-[10px] bg-red-950/60 text-red-500 border border-red-800/60 px-1.5 py-0.5 font-bold tracking-wider">
+          [{code}]
+        </span>
+        <label htmlFor={id} className="font-[family-name:var(--font-heading)] text-[11px] tracking-[0.2em] uppercase font-bold text-zinc-200 group-focus-within:text-white transition-colors">
+          {label}
+        </label>
+      </div>
+      <span className="font-[family-name:var(--font-data)] text-[9px] uppercase tracking-widest text-zinc-500">
+        {required ? "// REQUIRED" : "// OPTIONAL"}
+      </span>
     </div>
-    <div className="relative">
-      {/* Corner bracket accents */}
-      <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-zinc-500 group-focus-within:border-red-500 transition-colors pointer-events-none z-10" />
-      <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-zinc-500 group-focus-within:border-red-500 transition-colors pointer-events-none z-10" />
-      
+
+    {/* High-Contrast Input Container with Permanent Red Notch & Technical Prompt */}
+    <div className="relative flex items-start border border-zinc-700/80 bg-[#121318] group-hover:border-zinc-500 focus-within:border-zinc-300 focus-within:bg-[#161720] transition-all duration-150 border-l-4 border-l-red-600">
+      {/* Corner crosshairs */}
+      <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-zinc-600 pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-zinc-600 pointer-events-none" />
+
+      {/* Terminal prompt prefix */}
+      <span className="font-[family-name:var(--font-data)] text-red-500 font-black text-sm pl-3.5 pr-1.5 pt-3 select-none pointer-events-none">
+        &gt;
+      </span>
+
       {type === "textarea" ? (
         <textarea
           id={id}
-          name={id}
+          name={name || id}
           rows={3}
-          required
-          className="w-full bg-zinc-950/80 border border-zinc-800/80 focus:border-red-600/50 focus:bg-black text-white p-4 font-[family-name:var(--font-data)] text-[16px] md:text-[11px] uppercase tracking-wide outline-none transition-all resize-none shadow-inner placeholder:text-zinc-700"
-          placeholder="ENTER PARAMETERS..."
+          required={required}
+          value={value}
+          onChange={onChange}
+          className="w-full bg-transparent text-white px-2 py-3 font-[family-name:var(--font-data)] text-xs md:text-sm leading-relaxed outline-none transition-all resize-none placeholder:text-zinc-500 placeholder:font-light"
+          placeholder={placeholder}
         />
       ) : (
         <input
           id={id}
-          name={id}
+          name={name || id}
           type={type}
-          required
-          className="w-full bg-zinc-950/80 border border-zinc-800/80 focus:border-red-600/50 focus:bg-black text-white p-4 font-[family-name:var(--font-data)] text-[16px] md:text-[11px] uppercase tracking-wide outline-none transition-all shadow-inner placeholder:text-zinc-700"
-          placeholder="AWAITING INPUT..."
+          required={required}
+          value={value}
+          onChange={onChange}
+          className="w-full bg-transparent text-white px-2 py-3 font-[family-name:var(--font-data)] text-xs md:text-sm leading-relaxed outline-none transition-all placeholder:text-zinc-500 placeholder:font-light"
+          placeholder={placeholder}
         />
       )}
     </div>
@@ -125,6 +202,7 @@ export default function ContactSection() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [sent, setSent] = useState(false);
+  const [selectedZone, setSelectedZone] = useState<string>("Zone B (Sidepods)");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -135,22 +213,22 @@ export default function ContactSection() {
     const email   = (data.get("email")   as string) || "";
     const message = (data.get("message") as string) || "";
 
-    // Build a clean, formatted message the sponsor sends via WhatsApp
     const text = [
-      "*SPONSORSHIP PROPOSAL — TEAM JUNOON*",
+      "🏁 *SPONSORSHIP DOSSIER — TEAM JUNOON*",
+      "Race Pakistan '27 · Formula 1 in Schools",
       "",
+      `*Placement:* ${selectedZone}`,
       `*Contact:* ${name}`,
-      `*Organization:* ${company}`,
+      `*Company / Brand:* ${company}`,
       `*Email:* ${email}`,
       "",
-      "*Proposal:*",
-      message,
+      "*Proposal Parameters:*",
+      message || "Ready to discuss deliverables, branding exposure, and budget tiers.",
       "",
       "——",
-      "Sent via teamjunoon.com",
+      "Transmitted via Pit Wall Terminal (teamjunoon.com)",
     ].join("\n");
 
-    // Open WhatsApp with the pre-built message — works on mobile (app) and desktop (web)
     window.open(
       `https://wa.me/923180028649?text=${encodeURIComponent(text)}`,
       "_blank",
@@ -162,16 +240,13 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden" style={{ background: "#000" }}>
-      {/* Red + amber gradient mesh — the intensity of a final decision */}
+    <section id="contact" className="relative overflow-hidden bg-black">
+      {/* Subtle pit wall lighting */}
       {!prefersReduced && (
-        <>
-          <div className="absolute right-0 top-1/3 w-[700px] h-[700px] pointer-events-none z-0" style={{ background: "radial-gradient(ellipse at 100% 50%, rgba(220,38,38,0.07) 0%, transparent 60%)" }} />
-          <div className="absolute left-0 bottom-0 w-[500px] h-[400px] pointer-events-none z-0" style={{ background: "radial-gradient(ellipse at 0% 100%, rgba(180,83,9,0.06) 0%, transparent 60%)" }} />
-        </>
+        <div className="absolute right-0 top-1/4 w-[600px] h-[600px] pointer-events-none z-0" style={{ background: "radial-gradient(ellipse at 100% 50%, rgba(220,38,38,0.06) 0%, transparent 60%)" }} />
       )}
 
-      {/* Faint white grid — most visible here, the control room floor */}
+      {/* Grid floor */}
       <div className="absolute inset-0 z-0 pointer-events-none" style={{
         backgroundImage: "linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)",
         backgroundSize: "40px 40px",
@@ -183,131 +258,208 @@ export default function ContactSection() {
           initial={prefersReduced ? false : { opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.5 }}
-          className="flex items-center gap-5 mb-16"
+          className="flex items-center gap-5 mb-14"
         >
-          <span className="font-[family-name:var(--font-data)] text-[10px] text-red-600 tracking-[0.4em]">05</span>
+          <span className="font-[family-name:var(--font-data)] text-[10px] text-red-600 tracking-[0.4em]">04</span>
           <div className="flex-1 h-px bg-zinc-800" />
           <span className="font-[family-name:var(--font-heading)] text-[10px] text-zinc-500 tracking-[0.4em] uppercase">Partnership Terminal</span>
         </motion.div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-16 xl:gap-20 items-center">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-12 xl:gap-16 items-start">
 
           {/* LEFT: The Blueprint Pitch */}
-          <div className="xl:col-span-6 flex flex-col gap-10">
-            <motion.h2
+          <div className="xl:col-span-5 flex flex-col gap-8">
+            <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-[family-name:var(--font-display)] font-black uppercase flex flex-col tracking-tighter leading-[0.85] select-none"
-              style={{ fontSize: "clamp(3.5rem, 6vw, 6.5rem)" }}
+              className="flex flex-col gap-2"
             >
-              <span className="text-white">SECURE YOUR</span>
-              <span className="text-transparent" style={{ WebkitTextStroke: "2px rgba(255,255,255,0.2)" }}>SPOT ON THE GRID.</span>
-            </motion.h2>
+              <h2
+                className="font-[family-name:var(--font-display)] font-black uppercase flex flex-col tracking-tighter leading-[0.88] select-none"
+                style={{ fontSize: "clamp(3.2rem, 5.5vw, 6rem)" }}
+              >
+                <span className="text-white">SECURE YOUR</span>
+                <span className="text-transparent" style={{ WebkitTextStroke: "2px rgba(255,255,255,0.25)" }}>SPOT ON THE GRID.</span>
+              </h2>
+              <p className="font-[family-name:var(--font-body)] text-sm md:text-base text-zinc-400 font-light leading-relaxed mt-2">
+                Your brand on Pakistan&apos;s fastest student-built machine. Position your corporate identity directly on our aerodynamic chassis and cinematic media engine.
+              </p>
+            </motion.div>
 
+            {/* Brutalist Blueprint Box */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.95 }}
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-8 items-center bg-white/[0.02] border border-white/5 p-8 rounded-xl backdrop-blur-sm relative overflow-hidden shadow-2xl"
+              transition={{ duration: 0.8, delay: 0.25 }}
+              className="flex flex-col sm:flex-row gap-6 items-center bg-[#070709] border border-zinc-800 p-6 relative overflow-hidden"
             >
-              {/* Decorative crosshairs */}
-              <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-zinc-700" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-zinc-700" />
+              {/* Corner tick marks */}
+              <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-zinc-500" />
+              <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-zinc-500" />
               
               {/* SVG Blueprint */}
               <div className="w-full sm:w-1/2 shrink-0">
-                <ChassisWireframe />
+                <ChassisWireframe selectedZone={selectedZone} onSelectZone={setSelectedZone} />
               </div>
               
-              {/* Legend */}
-              <div className="w-full sm:w-1/2 flex flex-col gap-6">
-                <div className="flex flex-col gap-2 border-l-2 border-red-600 pl-4">
-                  <div className="flex items-center gap-2">
-                    <span className="font-[family-name:var(--font-heading)] text-[11px] tracking-[0.2em] text-white uppercase font-bold">Zone A</span>
-                    <span className="font-[family-name:var(--font-data)] text-[9px] tracking-widest text-red-500 uppercase">Nose Cone</span>
+              {/* Legend with interactive clicking */}
+              <div className="w-full sm:w-1/2 flex flex-col gap-3">
+                <div
+                  onClick={() => setSelectedZone("Zone A (Nose Cone)")}
+                  className={`flex flex-col gap-1 p-2.5 border cursor-pointer transition-all ${
+                    selectedZone.includes("Zone A")
+                      ? "border-red-600 bg-red-950/20"
+                      : "border-zinc-800 bg-black hover:border-zinc-700"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-[family-name:var(--font-heading)] text-xs tracking-wider text-white uppercase font-bold">Zone A · Nose Cone</span>
+                    <span className="font-[family-name:var(--font-data)] text-[9px] text-red-500 font-bold uppercase">Frontal</span>
                   </div>
-                  <span className="font-[family-name:var(--font-body)] text-xs text-zinc-400 font-light leading-relaxed">Maximum frontal broadcast visibility during head-on tracking shots.</span>
+                  <span className="font-[family-name:var(--font-body)] text-[11px] text-zinc-400 font-light leading-snug">Maximum frontal broadcast visibility during head-on tracking shots.</span>
                 </div>
 
-                <div className="flex flex-col gap-2 border-l-2 border-zinc-700 pl-4">
-                  <div className="flex items-center gap-2">
-                    <span className="font-[family-name:var(--font-heading)] text-[11px] tracking-[0.2em] text-white uppercase font-bold">Zone B</span>
-                    <span className="font-[family-name:var(--font-data)] text-[9px] tracking-widest text-zinc-500 uppercase">Sidepods</span>
+                <div
+                  onClick={() => setSelectedZone("Zone B (Sidepods)")}
+                  className={`flex flex-col gap-1 p-2.5 border cursor-pointer transition-all ${
+                    selectedZone.includes("Zone B")
+                      ? "border-red-600 bg-red-950/20"
+                      : "border-zinc-800 bg-black hover:border-zinc-700"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-[family-name:var(--font-heading)] text-xs tracking-wider text-white uppercase font-bold">Zone B · Sidepods</span>
+                    <span className="font-[family-name:var(--font-data)] text-[9px] text-red-500 font-bold uppercase">Lateral</span>
                   </div>
-                  <span className="font-[family-name:var(--font-body)] text-xs text-zinc-400 font-light leading-relaxed">Primary lateral exposure. High engagement during pit-lane coverage.</span>
+                  <span className="font-[family-name:var(--font-body)] text-[11px] text-zinc-400 font-light leading-snug">Primary lateral exposure. High engagement during pit-lane coverage.</span>
                 </div>
 
-                <div className="flex flex-col gap-2 border-l-2 border-zinc-700 pl-4">
-                  <div className="flex items-center gap-2">
-                    <span className="font-[family-name:var(--font-heading)] text-[11px] tracking-[0.2em] text-white uppercase font-bold">Zone C</span>
-                    <span className="font-[family-name:var(--font-data)] text-[9px] tracking-widest text-zinc-500 uppercase">Rear Wing</span>
+                <div
+                  onClick={() => setSelectedZone("Zone C (Rear Wing)")}
+                  className={`flex flex-col gap-1 p-2.5 border cursor-pointer transition-all ${
+                    selectedZone.includes("Zone C")
+                      ? "border-red-600 bg-red-950/20"
+                      : "border-zinc-800 bg-black hover:border-zinc-700"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-[family-name:var(--font-heading)] text-xs tracking-wider text-white uppercase font-bold">Zone C · Rear Wing</span>
+                    <span className="font-[family-name:var(--font-data)] text-[9px] text-red-500 font-bold uppercase">Aero</span>
                   </div>
-                  <span className="font-[family-name:var(--font-body)] text-xs text-zinc-400 font-light leading-relaxed">Trailing aerodynamic profile. Ideal for dominant brand logos.</span>
+                  <span className="font-[family-name:var(--font-body)] text-[11px] text-zinc-400 font-light leading-snug">Trailing aerodynamic profile. Ideal for dominant brand logos.</span>
                 </div>
               </div>
             </motion.div>
           </div>
 
-          {/* RIGHT: THE TERMINAL FORM */}
+          {/* RIGHT: THE BRUTALIST PIT WALL TERMINAL */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="xl:col-span-6 xl:pl-10 w-full max-w-xl mx-auto xl:mr-0"
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="xl:col-span-7 w-full max-w-2xl mx-auto xl:mr-0"
           >
             {sent ? (
-              <div className="flex flex-col gap-6 py-12 px-8 bg-zinc-900/50 border border-zinc-800 rounded-xl">
-                <div className="w-12 h-1 bg-red-600" />
+              <div className="flex flex-col gap-4 py-16 px-8 bg-[#09090b] border-2 border-red-600 text-center items-center">
+                <div className="font-[family-name:var(--font-data)] text-xs text-red-500 tracking-[0.3em] uppercase">
+                  TRANSMISSION CONFIRMED
+                </div>
                 <h3
-                  className="font-[family-name:var(--font-display)] font-bold text-white uppercase"
-                  style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", letterSpacing: "-0.03em", lineHeight: 0.95 }}
+                  className="font-[family-name:var(--font-display)] font-bold text-white uppercase text-4xl"
+                  style={{ letterSpacing: "-0.03em", lineHeight: 0.95 }}
                 >
-                  Proposal<br />Received.
+                  Proposal Dispatched.
                 </h3>
-                <p className="font-[family-name:var(--font-body)] text-zinc-400 text-sm leading-7 font-light">
-                  Our strategic team will review your parameters. In the meantime, monitor our telemetry on{" "}
-                  <a href="https://instagram.com/teamjunoon.hb" className="text-white hover:text-red-500 transition-colors" target="_blank" rel="noopener noreferrer">
-                    @teamjunoon.hb
-                  </a>.
+                <p className="font-[family-name:var(--font-body)] text-zinc-400 text-sm leading-relaxed font-light max-w-md">
+                  Your parameters have been packaged and dispatched directly to Zain Khan &amp; Rayyan via WhatsApp. We will reply within 2 hours.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSent(false)}
+                  className="mt-4 px-6 py-3 bg-zinc-900 border border-zinc-700 hover:border-white text-white font-[family-name:var(--font-data)] text-[11px] tracking-widest uppercase transition-colors cursor-pointer"
+                >
+                  [ Send Another Proposal ]
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6 bg-black/60 backdrop-blur-2xl border border-zinc-800 p-8 sm:p-12 shadow-[0_0_80px_rgba(0,0,0,0.8)] relative">
-                {/* Tech corner accents */}
-                <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-red-600" />
-                <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-red-600/30" />
-                
-                <div className="flex items-center gap-3 mb-4 pb-4 border-b border-zinc-800/50">
-                  <div className="w-2 h-2 rounded-full bg-red-600 animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.8)]" />
-                  <span className="font-[family-name:var(--font-data)] text-[10px] text-zinc-300 tracking-[0.3em] uppercase">Telemetry Link Active</span>
-                </div>
+              <div className="relative bg-[#08080a] border border-zinc-700 p-6 sm:p-9 shadow-2xl">
+                {/* Red Corner Notches */}
+                <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-red-600" />
+                <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-red-600" />
+                <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-zinc-700" />
+                <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-zinc-700" />
 
-                <TerminalInput num="[01]" id="name" label="Primary Contact" />
-                <TerminalInput num="[02]" id="company" label="Organization / Brand" />
-                <TerminalInput num="[03]" id="email" label="Encrypted Comm (Email)" type="email" />
-                <TerminalInput num="[04]" id="message" label="Sponsorship Parameters" type="textarea" />
-
-                <button
-                  type="submit"
-                  className="group relative block h-[54px] w-full rounded-none bg-white/[0.03] backdrop-blur-md border border-zinc-700 overflow-hidden cursor-pointer mt-6"
-                >
-                  {/* The expanding red block */}
-                  <div className="absolute inset-0 w-0 bg-red-600 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full" />
-
-                  {/* Perfectly Centered Text */}
-                  <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-                    <span className="font-[family-name:var(--font-data)] font-bold tracking-[0.25em] pl-[0.25em] text-[11px] uppercase text-white transition-transform duration-500">
-                      Initialize Proposal
+                {/* Minimalist Telemetry Bar */}
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                    <span className="font-[family-name:var(--font-data)] text-[10px] text-zinc-300 font-bold tracking-[0.3em] uppercase">
+                      Telemetry Intake // 2027 Campaign
                     </span>
                   </div>
+                  <span className="font-[family-name:var(--font-data)] text-[9px] text-zinc-500 uppercase tracking-widest hidden sm:inline">
+                    HB-F1 // Karachi
+                  </span>
+                </div>
 
-                  {/* Right-aligned Arrow */}
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center pointer-events-none">
-                    <ArrowUpRight size={15} strokeWidth={2} className="text-zinc-500 group-hover:text-white transition-colors duration-300" />
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  {/* BRUTALIST INPUT BAYS */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <BrutalistInput
+                      id="name"
+                      code="01"
+                      label="Primary Contact"
+                      placeholder="ENTER NAME (E.G. SARAH AHMED)"
+                      required
+                    />
+
+                    <BrutalistInput
+                      id="company"
+                      code="02"
+                      label="Organization / Brand"
+                      placeholder="ENTER COMPANY OR BRAND"
+                      required
+                    />
                   </div>
-                </button>
-              </form>
+
+                  <BrutalistInput
+                    id="email"
+                    type="email"
+                    code="03"
+                    label="Corporate Email"
+                    placeholder="ENTER OFFICIAL CORPORATE EMAIL"
+                    required
+                  />
+
+                  <BrutalistInput
+                    id="message"
+                    type="textarea"
+                    code="04"
+                    label="Proposal Parameters"
+                    placeholder="SPECIFY TARGET DELIVERABLES, BUDGET TIER, OR CAMPAIGN OBJECTIVES..."
+                    required
+                  />
+
+                  {/* PURE BRUTALIST LAUNCH TRIGGER */}
+                  <div className="flex flex-col gap-2.5 mt-2">
+                    <button
+                      type="submit"
+                      className="group relative flex items-center justify-between w-full h-[54px] px-6 bg-red-600 hover:bg-red-500 text-white font-[family-name:var(--font-heading)] font-black text-sm tracking-[0.25em] uppercase transition-colors duration-150 cursor-pointer"
+                    >
+                      <span>INITIALIZE PROPOSAL</span>
+                      <div className="flex items-center gap-2 font-[family-name:var(--font-data)] text-xs font-semibold tracking-wider text-red-200 group-hover:text-white transition-colors">
+                        <span>[ DISPATCH ↗ ]</span>
+                      </div>
+                    </button>
+
+                    <div className="flex items-center justify-between text-[9px] font-[family-name:var(--font-data)] text-zinc-500 tracking-wider">
+                      <span>SECURE WHATSAPP ROUTING</span>
+                      <span>DIRECT TO TEAM PRINCIPAL</span>
+                    </div>
+                  </div>
+                </form>
+              </div>
             )}
           </motion.div>
         </div>

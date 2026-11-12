@@ -1,15 +1,70 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, useInView, useReducedMotion, useAnimation } from "framer-motion";
 
 const members = [
-  { number: "01", name: "Zain Khan", role: "Team Lead", accent: "Team Principal", amberAccent: false },
-  { number: "02", name: "Arib", role: "Technical Lead", accent: "Chassis & Aero", amberAccent: true },
-  { number: "03", name: "Haad", role: "Design Lead", accent: "Visual Identity", amberAccent: false },
-  { number: "04", name: "Faizan", role: "Media Lead", accent: "Content & PR", amberAccent: true },
-  { number: "05", name: "Saad", role: "Logistics Lead", accent: "Operations", amberAccent: false },
-  { number: "06", name: "Rayyan", role: "Strategic Advisor", accent: "Race Strategy", amberAccent: true },
+  {
+    number: "01",
+    name: "Zain Khan",
+    role: "Team Lead",
+    accent: "Head Boy · Team Principal",
+    quote:
+      "My job is to build the engine outside the car. I handle the team’s overall direction, web development, and corporate sponsorships. As Head Boy at Highbrow College, I make sure we aren’t just completing a school project, but building a legitimate motorsport brand that people actually care about and sponsors want to back with real money.",
+    photo: "/team/zain.jpg",
+    amberAccent: false,
+  },
+  {
+    number: "02",
+    name: "Arib",
+    role: "Technical Lead",
+    accent: "Aerodynamics & CFD",
+    quote:
+      "I live in 3D CAD software. My role is to design the car's aerodynamics and run virtual wind tunnel simulations. Every curve on our car exists for a reason. I analyze drag and airflow to shave off every possible millisecond before we ever send a file to the machines.",
+    photo: "/team/arib.jpg",
+    amberAccent: true,
+  },
+  {
+    number: "03",
+    name: "Saad",
+    role: "Manufacturing Lead",
+    accent: "CNC & Assembly",
+    quote:
+      "I turn Arib’s screen designs into physical reality. I handle the dirty work—multi-axis CNC machining, 3D printing our aero wings in ABS/PLA, installing high-speed bearings, and the final mechanical assembly. My goal is to ensure the car survives the launch pressure and stays in one piece at the finish line.",
+    photo: "/team/saad.jpg",
+    amberAccent: false,
+  },
+  {
+    number: "04",
+    name: "Haad",
+    role: "Design Lead",
+    accent: "Visual Identity & Livery",
+    quote:
+      "I control how Team Junoon looks. From the Urdu calligraphy forming our F1 logo to the exact sponsor placements on our black racing jackets and car livery, I make sure our visual identity stays aggressive, clean, and impossible to ignore on the track.",
+    photo: "/team/haad.jpg",
+    amberAccent: true,
+  },
+  {
+    number: "05",
+    name: "Faizan",
+    role: "Media Lead",
+    accent: "Cinematography & PR",
+    quote:
+      "I shoot and edit everything you see. Engineering is boring if nobody sees the work behind it. My job is to take raw CNC machining and track testing and turn it into high-end cinematic Reels, photography, and commercials that pull in thousands of views.",
+    photo: "/team/faizan.jpg",
+    amberAccent: false,
+  },
+  {
+    number: "06",
+    name: "Rayyan",
+    role: "Finance Lead",
+    accent: "Commercials & Budget",
+    quote:
+      "I manage the Rs 150,000 campaign budget. Sponsorship money isn’t free—it’s an investment. My job is to track every single rupee we spend on manufacturing, media, and logistics to ensure we never bleed cash, we stay under budget, and our partners actually get the ROI we promised them.",
+    photo: "/team/rayyan.jpg",
+    amberAccent: true,
+  },
 ];
 
 function DriverCard({ member, index, isInView, reduced }: { member: typeof members[0]; index: number; isInView: boolean; reduced: boolean }) {
@@ -47,26 +102,58 @@ function DriverCard({ member, index, isInView, reduced }: { member: typeof membe
       transition={{ duration: 0.7, delay: 0.08 + index * 0.09, ease: [0.16, 1, 0.3, 1] }}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
-      className="group relative overflow-hidden cursor-default select-none"
-      style={{ minHeight: "420px", background: hot ? bgHot : bgCold }}
+      className="group relative overflow-hidden cursor-default select-none flex flex-col justify-end"
+      style={{ minHeight: "540px", background: hot ? bgHot : bgCold }}
     >
+      {/* Member portrait photo */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <Image
+          src={member.photo}
+          alt={`${member.name} - ${member.role}`}
+          fill
+          sizes="(max-width: 768px) 85vw, (max-width: 1200px) 50vw, 33vw"
+          priority
+          unoptimized
+          className="object-cover object-top filter grayscale contrast-[1.2] brightness-95 transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-105 group-hover:contrast-125 opacity-85 md:opacity-75 group-hover:opacity-100"
+        />
+      </div>
+
       {/* Left border — accent color */}
       <div className="absolute left-0 top-0 bottom-0 w-[3px] transition-colors duration-300 z-20" style={{ background: hot ? accentColor : `${accentColor}33` }} />
 
+      {/* Deep gradient masking for text & quote legibility: top 40% crystal clear for crisp face visibility */}
+      <div
+        className="absolute inset-0 z-10 pointer-events-none"
+        style={{
+          background: `linear-gradient(to top, rgba(7,5,10,0.98) 0%, rgba(7,5,10,0.95) 35%, rgba(7,5,10,0.5) 48%, rgba(7,5,10,0) 62%)`,
+        }}
+      />
+
+      {/* Top shadow gradient for accent tag clarity */}
+      <div
+        className="absolute top-0 left-0 right-0 h-24 z-10 pointer-events-none"
+        style={{
+          background: "linear-gradient(to bottom, rgba(5,5,7,0.85) 0%, transparent 100%)",
+        }}
+      />
+
       {/* Bottom radial glow */}
-      <div className="absolute inset-0 pointer-events-none transition-opacity duration-500" style={{
-        background: `radial-gradient(ellipse at 0% 110%, ${accentColorDim} 0%, transparent 55%)`,
-        opacity: hot ? 1 : 0.3,
-      }} />
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-500 z-10"
+        style={{
+          background: `radial-gradient(ellipse at 0% 110%, ${accentColorDim} 0%, transparent 60%)`,
+          opacity: hot ? 1 : 0.3,
+        }}
+      />
 
       {/* Massive race number — textural bleed */}
-      <div className="absolute inset-0 flex items-center justify-end overflow-hidden pointer-events-none" aria-hidden>
+      <div className="absolute inset-0 flex items-center justify-end overflow-hidden pointer-events-none z-10" aria-hidden>
         <span
-          className="font-[family-name:var(--font-display)] font-bold leading-none transition-colors duration-500"
+          className="font-[family-name:var(--font-display)] font-bold leading-none transition-colors duration-500 select-none"
           style={{
-            fontSize: "clamp(9rem,20vw,18rem)",
+            fontSize: "clamp(8rem,18vw,16rem)",
             letterSpacing: "-0.06em",
-            color: hot ? `${accentColor}33` : `${accentColor}14`,
+            color: hot ? `${accentColor}25` : `${accentColor}0e`,
             marginRight: "-0.05em",
             lineHeight: 0.85,
           }}
@@ -85,9 +172,6 @@ function DriverCard({ member, index, isInView, reduced }: { member: typeof membe
         }}
       />
 
-      {/* Bottom fade for text legibility */}
-      <div className="absolute bottom-0 left-0 right-0 h-52 pointer-events-none" style={{ background: `linear-gradient(to top, ${bgCold} 20%, ${bgCold}99 60%, transparent)` }} />
-
       {/* Bottom scale-in accent */}
       <motion.div
         className="absolute bottom-0 left-0 right-0 h-[2px] origin-left z-20 pointer-events-none"
@@ -98,20 +182,26 @@ function DriverCard({ member, index, isInView, reduced }: { member: typeof membe
       />
 
       {/* Accent tag — top right */}
-      <div className="absolute top-6 right-6 z-10">
-        <span className="font-[family-name:var(--font-data)] text-[8px] tracking-[0.35em] uppercase" style={{ color: hot ? accentColor : "rgba(63,63,70,0.7)" }}>
+      <div className="absolute top-6 right-6 z-20 flex items-center gap-2">
+        <div className="w-1.5 h-1.5 rounded-full" style={{ background: hot ? accentColor : "rgba(113,113,122,0.5)" }} />
+        <span className="font-[family-name:var(--font-data)] text-[8.5px] tracking-[0.35em] uppercase font-medium" style={{ color: hot ? accentColor : "rgba(161,161,170,0.85)" }}>
           {member.accent}
         </span>
       </div>
 
-      {/* Name + Role strip */}
-      <div className="absolute bottom-0 left-0 right-0 px-6 pb-7 z-10">
-        <div className="font-[family-name:var(--font-heading)] font-semibold text-[10px] tracking-[0.35em] uppercase mb-2.5 transition-colors duration-300" style={{ color: hot ? accentColor : `${accentColor}55` }}>
+      {/* Name + Role + Quote strip */}
+      <div className="relative z-20 px-6 pb-6 pt-12 flex flex-col justify-end">
+        <div className="font-[family-name:var(--font-heading)] font-semibold text-[10px] tracking-[0.35em] uppercase mb-1.5 transition-colors duration-300" style={{ color: hot ? accentColor : `${accentColor}88` }}>
           {member.role}
         </div>
-        <h3 className="font-[family-name:var(--font-display)] font-bold text-white uppercase" style={{ fontSize: "clamp(1.8rem,3.8vw,3rem)", letterSpacing: "-0.025em", lineHeight: 0.95 }}>
+        <h3 className="font-[family-name:var(--font-display)] font-bold text-white uppercase text-2xl md:text-3xl tracking-tight leading-none mb-3">
           {member.name}
         </h3>
+        <div className="pt-3 border-t border-white/[0.08] relative">
+          <p className="font-[family-name:var(--font-body)] text-[11px] sm:text-xs leading-relaxed text-zinc-300 font-light italic">
+            &ldquo;{member.quote}&rdquo;
+          </p>
+        </div>
       </div>
     </motion.article>
   );
@@ -201,11 +291,10 @@ export default function TeamSection() {
         ref={scrollRef}
         onScroll={() => setHasScrolled(true)}
         onTouchStart={() => setHasScrolled(true)}
-        className="relative z-10 flex md:grid md:grid-cols-2 mt-8 overflow-x-auto snap-x snap-mandatory hide-scrollbar px-6 md:px-0" 
-        style={{ gap: "1px", background: "rgba(180,83,9,0.08)" }}
+        className="relative z-10 flex md:grid md:grid-cols-2 lg:grid-cols-3 mt-8 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory md:snap-none hide-scrollbar px-6 md:px-12 max-w-[1440px] mx-auto gap-4 md:gap-4"
       >
         {members.map((m, i) => (
-          <div key={m.number} className="w-[82vw] max-w-[340px] md:max-w-none md:w-auto flex-shrink-0 snap-center md:snap-align-none">
+          <div key={m.number} className="w-[82vw] max-w-[340px] md:max-w-none md:w-full flex-shrink-0 md:flex-shrink snap-center md:snap-align-none">
             <DriverCard member={m} index={i} isInView={isInView} reduced={reduced} />
           </div>
         ))}

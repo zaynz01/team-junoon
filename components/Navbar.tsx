@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Crosshair, Cpu, Users, Handshake } from "lucide-react";
+import { ArrowUpRight, Flag, Gauge, Users, Handshake } from "lucide-react";
 
 const desktopLinks = [
   { label: "Mission", href: "#mission" },
@@ -12,15 +11,46 @@ const desktopLinks = [
 ];
 
 const mobileLinks = [
-  { label: "Mission", href: "#mission", icon: Crosshair },
-  { label: "Tech", href: "#engineering", icon: Cpu },
+  { label: "Mission", href: "#mission", icon: Flag },
+  { label: "Tech", href: "#engineering", icon: Gauge },
   { label: "Team", href: "#team", icon: Users },
-  { label: "Contact", href: "#contact", icon: Handshake },
+  { label: "Partner", href: "#contact", icon: Handshake },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeHash, setActiveHash] = useState("");
+  const [expandedTab, setExpandedTab] = useState("");
+  const currentTabRef = useRef("");
+  const transitionTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Sequenced tab transition:
+  // When switching between open tabs, quickly close the currently opened tab first (140ms),
+  // then smoothly expand the newly selected tab (240ms).
+  const transitionToTab = (targetHash: string) => {
+    if (transitionTimerRef.current) {
+      clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
+    }
+
+    const current = currentTabRef.current;
+    if (current === targetHash) return;
+
+    if (current && targetHash) {
+      // Step 1: Rapidly and smoothly close current tab
+      currentTabRef.current = "";
+      setExpandedTab("");
+
+      // Step 2: Once collapsed into circle, smoothly expand new tab
+      transitionTimerRef.current = setTimeout(() => {
+        currentTabRef.current = targetHash;
+        setExpandedTab(targetHash);
+      }, 150);
+    } else {
+      // Direct opening from circle or closing to hero
+      currentTabRef.current = targetHash;
+      setExpandedTab(targetHash);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,28 +64,27 @@ export default function Navbar() {
         const el = document.querySelector(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          // If the middle of the screen is within this section
           if (rect.top <= window.innerHeight * 0.5 && rect.bottom >= window.innerHeight * 0.5) {
             currentSection = section;
           }
         }
       }
       
-      if (currentSection === "#hero") {
-        setActiveHash("");
-      } else if (currentSection) {
-        setActiveHash(currentSection);
-      }
+      const newHash = currentSection === "#hero" ? "" : currentSection;
+      transitionToTab(newHash);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    // Initial check
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    };
   }, []);
 
   const go = (href: string) => {
-    setActiveHash(href === "#hero" ? "" : href);
+    const target = href === "#hero" ? "" : href;
+    transitionToTab(target);
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -164,35 +193,40 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* ─── MOBILE BOTTOM NAV (Floating Pill) ─── */}
+      {/* ─── MOBILE BOTTOM NAV (Sequenced Mechanical Pill Dock) ─── */}
       <nav className="lg:hidden fixed bottom-6 left-0 right-0 z-50 flex justify-center pointer-events-none px-4">
-        <div className="w-max mx-auto bg-[#050507]/60 backdrop-blur-[24px] saturate-[180%] border border-white/[0.08] rounded-full p-2 flex items-center gap-1 shadow-[0_8px_32px_rgba(0,0,0,0.5)] pointer-events-auto">
+        <div className="w-max mx-auto bg-[#050507]/75 backdrop-blur-[24px] saturate-[180%] border border-white/[0.08] rounded-full p-1.5 flex items-center gap-1 shadow-[0_8px_32px_rgba(0,0,0,0.6)] pointer-events-auto">
           {mobileLinks.map((l) => {
             const Icon = l.icon;
-            const isActive = activeHash === l.href;
+            const isActive = expandedTab === l.href;
             return (
               <button
                 key={l.href}
                 onClick={() => go(l.href)}
-                className={`flex items-center justify-center h-12 rounded-full transition-all duration-300 overflow-hidden ${
-                  isActive ? "bg-red-600/20 px-6" : "bg-transparent hover:bg-white/5 w-12 px-0"
+                className={`flex items-center justify-center h-11 rounded-full overflow-hidden ${
+                  isActive
+                    ? "bg-red-600/20 px-5 transition-all duration-250 ease-out"
+                    : "bg-transparent hover:bg-white/5 w-11 px-0 transition-all duration-150 ease-in"
                 }`}
+                aria-label={l.label}
               >
                 <Icon
-                  size={20}
+                  size={19}
                   strokeWidth={isActive ? 2.5 : 2}
-                  className={`shrink-0 transition-colors duration-300 ${
-                    isActive ? "text-red-500" : "text-zinc-500"
+                  className={`shrink-0 transition-colors duration-200 ${
+                    isActive ? "text-red-500" : "text-zinc-400 hover:text-zinc-200"
                   }`}
                 />
                 
                 <div 
-                  className={`grid transition-[grid-template-columns,opacity] duration-300 ease-out ${
-                    isActive ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0"
+                  className={`grid transition-[grid-template-columns,opacity] ${
+                    isActive
+                      ? "grid-cols-[1fr] opacity-100 duration-200 ease-out"
+                      : "grid-cols-[0fr] opacity-0 duration-120 ease-in"
                   }`}
                 >
                   <div className="overflow-hidden flex items-center">
-                    <span className="font-[family-name:var(--font-heading)] font-semibold text-[11px] uppercase tracking-[0.2em] whitespace-nowrap text-red-500 pl-3">
+                    <span className="font-[family-name:var(--font-heading)] font-semibold text-[11px] uppercase tracking-[0.2em] whitespace-nowrap text-red-500 pl-2.5 pr-0.5">
                       {l.label}
                     </span>
                   </div>

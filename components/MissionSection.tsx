@@ -97,41 +97,97 @@ export default function MissionSection() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-8 items-start">
 
           {/* LEFT: Headline + Copy + Stats */}
-          <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-8">
             <motion.h2
               initial={prefersReduced ? false : { opacity: 0, x: -30 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="font-[family-name:var(--font-display)] font-black uppercase flex flex-col tracking-tighter leading-[0.85] select-none"
-              style={{ fontSize: "clamp(3.8rem, 8.5vw, 8.5rem)" }}
+              style={{ fontSize: "clamp(3.4rem, 7.5vw, 7.5rem)" }}
             >
-              <span className="text-white" style={{ textShadow: "0 0 80px rgba(220,38,38,0.25)" }}>OBSESSION</span>
-              <span className="text-transparent" style={{ WebkitTextStroke: "1.5px rgba(220,38,38,0.45)" }}>ENGINEERED.</span>
+              <span className="text-white" style={{ textShadow: "0 0 80px rgba(220,38,38,0.25)" }}>OBSESSION,</span>
+              <span className="text-transparent" style={{ WebkitTextStroke: "1.5px rgba(220,38,38,0.5)" }}>ENGINEERED.</span>
             </motion.h2>
 
+            {/* MANIFESTO CHAPTER 1: WHERE WE STARTED */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.25 }}
-              className="relative pl-5 max-w-lg"
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative pl-5 border-l-2 border-red-600/40"
             >
-              {/* Amber-to-red left rule — the amber accent made physical */}
-              <div className="absolute left-0 top-0 bottom-0 w-[2px]" style={{ background: "linear-gradient(to bottom, #b45309 0%, #dc2626 60%, rgba(220,38,38,0.1) 100%)" }} />
-              <p className="font-[family-name:var(--font-body)] text-base text-zinc-300 leading-relaxed font-light">
-                Highbrow College&apos;s official challenger for Race Pakistan &apos;27. Six specialists designing,
-                manufacturing, and racing a 1:20 scale CO&#x2082;-powered F1 chassis from absolute first principles.
+              <div className="font-[family-name:var(--font-data)] text-[9px] tracking-[0.35em] uppercase text-red-500 mb-2 font-medium">
+                01 // Where We Started · Highbrow College, Karachi
+              </div>
+              <p className="font-[family-name:var(--font-body)] text-sm md:text-base text-zinc-300 leading-relaxed font-light">
+                Team Junoon didn&apos;t start because we wanted to pass a class or do a weekend science project. It started because six A-Level students at Highbrow College in Karachi wanted to see what happens when you treat a student competition like a real Formula 1 constructor.
               </p>
-              <p className="font-[family-name:var(--font-body)] text-sm text-zinc-500 leading-relaxed font-light mt-5">
-                &ldquo;Junoon&rdquo; means obsession in Urdu — not a name but a standard.{" "}
-                <span style={{ color: "#b45309" }}>Every millimeter deliberate. Every decision earned.</span>
+              <p className="font-[family-name:var(--font-body)] text-xs md:text-sm text-zinc-400 leading-relaxed font-light mt-3">
+                We looked at the Race Pakistan grid and realized something was missing: teams were either building fast cars with zero media presence, or they had great marketing but no engineering backbone. We decided to do both. We named the team Junoon (<span className="text-white font-medium">جنون</span>) because building a car from scratch in Karachi—between A-Level classes, late nights in CAD software, and hunting down local CNC workshops—requires absolute obsession.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <StatCard label="Engineers" value="06" sub="Specialized Roles" delay={0.35} isInView={isInView} prefersReduced={!!prefersReduced} highlight />
-              <StatCard label="Precision" value="1:20" sub="Scale Ratio" delay={0.45} isInView={isInView} prefersReduced={!!prefersReduced} />
-              <StatCard label="Propulsion" value="CO&#x2082;" sub="Gas Cartridge" delay={0.55} isInView={isInView} prefersReduced={!!prefersReduced} />
-              <StatCard label="Season" value="&apos;27" sub="Race Pakistan" delay={0.65} isInView={isInView} prefersReduced={!!prefersReduced} amber />
+            {/* MANIFESTO CHAPTER 2: THE GRIND */}
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="relative pl-5 border-l-2 border-amber-600/40"
+            >
+              <div className="font-[family-name:var(--font-data)] text-[9px] tracking-[0.35em] uppercase text-amber-500 mb-2 font-medium">
+                02 // The Grind · Zero Off-The-Shelf
+              </div>
+              <p className="font-[family-name:var(--font-body)] text-xs md:text-sm text-zinc-300 leading-relaxed font-light">
+                We don&apos;t buy off-the-shelf solutions. We design our aerodynamics in virtual wind tunnels. We machine our car bodies out of solid blocks. We 3D-print our own wings, source our own bearings, and shoot our own commercial-grade video content. We are out in the heat pitching to real companies, locking in sponsorships, and managing a Rs 150,000 budget to fund the entire operation ourselves.
+              </p>
+            </motion.div>
+
+            {/* MANIFESTO CHAPTER 3: OUR MISSION (DUAL TARGETS) */}
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="p-5 rounded-lg bg-zinc-950/70 border border-white/[0.06] flex flex-col gap-4"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-[family-name:var(--font-data)] text-[9px] tracking-[0.35em] uppercase text-zinc-400">
+                  03 // Dual Targets · Race Pakistan &apos;27
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-3.5 rounded bg-black/50 border border-red-600/20">
+                  <div className="font-[family-name:var(--font-heading)] text-[10px] tracking-[0.2em] uppercase text-red-400 font-semibold mb-1">
+                    On The Track // Pure Velocity
+                  </div>
+                  <p className="font-[family-name:var(--font-body)] text-xs text-zinc-300 leading-relaxed font-light">
+                    Engineer a miniature CO&#x2082;-powered Formula 1 car designed to cover a 20-metre track in around one second.
+                  </p>
+                </div>
+
+                <div className="p-3.5 rounded bg-black/50 border border-amber-600/20">
+                  <div className="font-[family-name:var(--font-heading)] text-[10px] tracking-[0.2em] uppercase text-amber-400 font-semibold mb-1">
+                    Off The Track // Media Machine
+                  </div>
+                  <p className="font-[family-name:var(--font-body)] text-xs text-zinc-300 leading-relaxed font-light">
+                    Build a commercial brand commanding 17,000+ views in hours, delivering massive value to real-world corporate partners.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-2 text-center sm:text-left border-t border-white/[0.05]">
+                <p className="font-[family-name:var(--font-heading)] text-xs md:text-sm tracking-wide text-white uppercase font-bold">
+                  We aren&apos;t just here to compete. <span className="text-red-500">We are here to set the benchmark.</span>
+                </p>
+              </div>
+            </motion.div>
+
+            <div className="grid grid-cols-2 gap-3 mt-2">
+              <StatCard label="Track Velocity" value="~1.0s" sub="20-Metre Sprint" delay={0.45} isInView={isInView} prefersReduced={!!prefersReduced} highlight />
+              <StatCard label="Precision" value="1:20" sub="CO₂ Scale Chassis" delay={0.55} isInView={isInView} prefersReduced={!!prefersReduced} />
+              <StatCard label="Media Reach" value="17K+" sub="Views In Hours" delay={0.65} isInView={isInView} prefersReduced={!!prefersReduced} highlight />
+              <StatCard label="Budget" value="₨ 150K" sub="Self-Funded & Backed" delay={0.75} isInView={isInView} prefersReduced={!!prefersReduced} amber />
             </div>
           </div>
 
