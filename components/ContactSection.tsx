@@ -134,7 +134,6 @@ interface BrutalistInputProps {
   id: string;
   name?: string;
   label: string;
-  code: string;
   placeholder: string;
   type?: string;
   value?: string;
@@ -142,21 +141,13 @@ interface BrutalistInputProps {
   required?: boolean;
 }
 
-const BrutalistInput = ({ id, name, label, code, placeholder, type = "text", value, onChange, required = true }: BrutalistInputProps) => (
+const BrutalistInput = ({ id, name, label, placeholder, type = "text", value, onChange, required = true }: BrutalistInputProps) => (
   <div className="flex flex-col gap-1.5 group">
-    {/* Brutalist Label Header */}
-    <div className="flex items-center justify-between px-0.5">
-      <div className="flex items-center gap-2">
-        <span className="font-[family-name:var(--font-data)] text-[10px] bg-red-950/60 text-red-500 border border-red-800/60 px-1.5 py-0.5 font-bold tracking-wider">
-          [{code}]
-        </span>
-        <label htmlFor={id} className="font-[family-name:var(--font-heading)] text-[11px] tracking-[0.2em] uppercase font-bold text-zinc-200 group-focus-within:text-white transition-colors">
-          {label}
-        </label>
-      </div>
-      <span className="font-[family-name:var(--font-data)] text-[9px] uppercase tracking-widest text-zinc-500">
-        {required ? "// REQUIRED" : "// OPTIONAL"}
-      </span>
+    {/* Clean Brutalist Label Header */}
+    <div className="flex items-center px-0.5">
+      <label htmlFor={id} className="font-[family-name:var(--font-heading)] text-[11px] tracking-[0.2em] uppercase font-bold text-zinc-300 group-focus-within:text-white transition-colors">
+        {label}
+      </label>
     </div>
 
     {/* High-Contrast Input Container with Permanent Red Notch & Technical Prompt */}
@@ -408,7 +399,6 @@ export default function ContactSection() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <BrutalistInput
                       id="name"
-                      code="01"
                       label="Primary Contact"
                       placeholder="ENTER NAME (E.G. SARAH AHMED)"
                       required
@@ -416,7 +406,6 @@ export default function ContactSection() {
 
                     <BrutalistInput
                       id="company"
-                      code="02"
                       label="Organization / Brand"
                       placeholder="ENTER COMPANY OR BRAND"
                       required
@@ -426,7 +415,6 @@ export default function ContactSection() {
                   <BrutalistInput
                     id="email"
                     type="email"
-                    code="03"
                     label="Corporate Email"
                     placeholder="ENTER OFFICIAL CORPORATE EMAIL"
                     required
@@ -435,7 +423,6 @@ export default function ContactSection() {
                   <BrutalistInput
                     id="message"
                     type="textarea"
-                    code="04"
                     label="Proposal Parameters"
                     placeholder="SPECIFY TARGET DELIVERABLES, BUDGET TIER, OR CAMPAIGN OBJECTIVES..."
                     required

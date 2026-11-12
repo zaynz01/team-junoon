@@ -167,82 +167,92 @@ export default function SponsorsSection() {
                   initial={prefersReduced ? false : { opacity: 0, y: 30 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.2 + i * 0.1 }}
-                  className="group relative overflow-hidden flex flex-col p-8 carbon-fiber"
-                  style={{
-                    background: isAlwaysOn
-                      ? "rgba(220,38,38,0.05)"
+                  className={`group relative overflow-hidden flex flex-col p-8 transition-all duration-300 ${
+                    isAlwaysOn
+                      ? "bg-gradient-to-b from-[#180a0c] via-[#0c0c10] to-[#08080c] border border-red-600/50 shadow-[0_0_50px_-10px_rgba(220,38,38,0.25)]"
                       : isBlueprintTier
-                      ? "rgba(6,13,26,0.9)"
-                      : "rgba(0,0,0,0.5)",
-                    border: isAlwaysOn
-                      ? "1px solid rgba(220,38,38,0.25)"
-                      : "1px solid rgba(255,255,255,0.04)",
-                    boxShadow: isAlwaysOn ? "0 0 40px rgba(220,38,38,0.06), inset 0 0 40px rgba(220,38,38,0.03)" : "none",
-                  }}
+                      ? "bg-[#090d16] border border-zinc-700/90 hover:border-zinc-500 hover:bg-[#0c1220] shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
+                      : "bg-[#0c0d14] border border-zinc-700/90 hover:border-zinc-500 hover:bg-[#11121c] shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
+                  }`}
                 >
-                  {/* Corner accents */}
-                  <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 transition-colors duration-500" style={{ borderColor: isAlwaysOn ? "#dc2626" : "rgba(63,63,70,0)" }} />
-                  <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 transition-colors duration-500" style={{ borderColor: isAlwaysOn ? "rgba(180,83,9,0.5)" : "rgba(63,63,70,0)" }} />
+                  {/* Technical corner brackets */}
+                  <div
+                    className={`absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 transition-colors duration-300 ${
+                      isAlwaysOn ? "border-red-600" : "border-zinc-500 group-hover:border-red-600"
+                    }`}
+                  />
+                  <div
+                    className={`absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 transition-colors duration-300 ${
+                      isAlwaysOn ? "border-red-600" : "border-zinc-600 group-hover:border-red-600"
+                    }`}
+                  />
 
-                  {/* Always-on ambient glow for top tier */}
+                  {/* Ambient illumination for top tier */}
                   {isAlwaysOn && (
-                    <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(220,38,38,0.07) 0%, transparent 70%)" }} />
+                    <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(220,38,38,0.12) 0%, transparent 70%)" }} />
                   )}
 
                   {/* Header row */}
-                  <div className="flex justify-between items-center mb-14 z-10">
+                  <div className="flex justify-between items-center mb-12 z-10">
                     <div className="flex items-center gap-2">
-                      <motion.div
-                        animate={isAlwaysOn && !prefersReduced ? { opacity: [1, 0.3, 1] } : {}}
-                        transition={{ duration: 1.5, repeat: Infinity }}
-                        className="w-1.5 h-1.5"
-                        style={{ background: isAlwaysOn ? "#dc2626" : "#27272a" }}
+                      <div
+                        className={`w-2 h-2 rounded-full ${
+                          isAlwaysOn
+                            ? "bg-red-600 animate-pulse shadow-[0_0_8px_rgba(220,38,38,0.8)]"
+                            : isBlueprintTier
+                            ? "bg-sky-500/80"
+                            : i === 2
+                            ? "bg-amber-500/80"
+                            : "bg-emerald-500/80"
+                        }`}
                       />
-                      <span className="font-[family-name:var(--font-data)] text-[9px] tracking-widest" style={{ color: isAlwaysOn ? "#f87171" : "#52525b" }}>{tier.id}</span>
+                      <span className="font-[family-name:var(--font-data)] text-[10px] tracking-widest font-bold text-zinc-400 group-hover:text-white transition-colors">
+                        {tier.id} // TIER
+                      </span>
                     </div>
 
                     {/* Status badge */}
                     <span
-                      className="font-[family-name:var(--font-data)] text-[8px] tracking-[0.2em] px-3 py-1 uppercase relative"
-                      style={{
-                        border: isAlwaysOn ? "1px solid rgba(220,38,38,0.4)" : "1px solid rgba(63,63,70,0.5)",
-                        color: isAlwaysOn ? "#ef4444" : "#71717a",
-                        background: isAlwaysOn ? "rgba(220,38,38,0.08)" : "transparent",
-                      }}
+                      className={`font-[family-name:var(--font-data)] text-[9px] tracking-[0.2em] px-2.5 py-1 uppercase font-bold border ${
+                        isAlwaysOn
+                          ? "border-red-600/60 bg-red-950/40 text-red-400"
+                          : "border-zinc-700 bg-zinc-900/90 text-zinc-300 group-hover:border-zinc-500 group-hover:text-white transition-colors"
+                      }`}
                     >
-                      {isAlwaysOn && (
-                        <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" style={{ boxShadow: "0 0 6px rgba(220,38,38,0.8)" }} />
-                      )}
                       {tier.status}
                     </span>
                   </div>
 
                   {/* Large watermark number */}
-                  <div className="absolute -top-6 -right-2 font-[family-name:var(--font-display)] font-bold pointer-events-none select-none leading-none z-0 transition-colors duration-700"
-                    style={{ fontSize: "8rem", color: isAlwaysOn ? "rgba(220,38,38,0.04)" : "rgba(255,255,255,0.015)" }}>
+                  <div
+                    className="absolute -top-4 -right-2 font-[family-name:var(--font-display)] font-black pointer-events-none select-none leading-none z-0 text-white/[0.035] group-hover:text-white/[0.07] transition-colors duration-500"
+                    style={{ fontSize: "7.5rem" }}
+                  >
                     {tier.id}
                   </div>
 
                   {/* Tier name */}
-                  <h3 className="font-[family-name:var(--font-display)] font-bold uppercase text-white tracking-tight mb-6 z-10 mt-auto group-hover:text-red-400 transition-colors duration-400"
-                    style={{ fontSize: "clamp(1.5rem,2.5vw,2rem)" }}>
+                  <h3
+                    className="font-[family-name:var(--font-display)] font-bold uppercase text-white tracking-tight mb-6 z-10 mt-auto group-hover:text-red-400 transition-colors duration-300"
+                    style={{ fontSize: "clamp(1.5rem,2.2vw,2rem)" }}
+                  >
                     {tier.name}
                   </h3>
 
                   {/* Perks */}
-                  <ul className="flex flex-col gap-3 z-10">
+                  <ul className="flex flex-col gap-3.5 z-10">
                     {tier.perks.map((perk, j) => (
                       <li key={j} className="flex items-center gap-3">
-                        <div className="w-4 h-px transition-colors duration-500" style={{ background: isAlwaysOn ? "#dc2626" : "#3f3f46" }} />
-                        <span className="font-[family-name:var(--font-heading)] text-[10px] text-zinc-500 tracking-[0.12em] group-hover:text-zinc-300 transition-colors duration-400 uppercase">
+                        <div className="w-3.5 h-px bg-red-600/60 shrink-0 group-hover:w-5 group-hover:bg-red-500 transition-all duration-300" />
+                        <span className="font-[family-name:var(--font-heading)] text-xs text-zinc-300 group-hover:text-white tracking-[0.1em] transition-colors duration-200 uppercase font-medium">
                           {perk}
                         </span>
                       </li>
                     ))}
                   </ul>
 
-                  {/* Hover glow */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-red-600/0 via-transparent to-red-600/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0" />
+                  {/* Subtle hover gradient wash */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-red-600/0 via-transparent to-red-600/[0.03] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-0" />
                 </motion.div>
               );
             })}
