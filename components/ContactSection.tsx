@@ -150,8 +150,8 @@ const BrutalistInput = ({ id, name, label, placeholder, type = "text", value, on
       </label>
     </div>
 
-    {/* High-Contrast Input Container with Permanent Red Notch & Technical Prompt */}
-    <div className="relative flex items-start border border-zinc-700/80 bg-[#121318] group-hover:border-zinc-500 focus-within:border-zinc-300 focus-within:bg-[#161720] transition-all duration-150 border-l-4 border-l-red-600">
+    {/* High-Contrast CNC Milled Input Bay with Red Notch & Terminal Prompt */}
+    <div className="relative flex items-start border border-white/[0.08] bg-[#050609] group-hover:border-zinc-500 focus-within:border-red-500/80 focus-within:shadow-[0_0_20px_rgba(220,38,38,0.25),inset_0_2px_4px_rgba(0,0,0,0.9)] shadow-[inset_0_2px_5px_rgba(0,0,0,0.9),0_1px_0_rgba(255,255,255,0.05)] transition-all duration-150 border-l-4 border-l-red-600">
       {/* Corner crosshairs */}
       <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-zinc-600 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-zinc-600 pointer-events-none" />
@@ -205,7 +205,7 @@ export default function ContactSection() {
     const message = (data.get("message") as string) || "";
 
     const text = [
-      "🏁 *SPONSORSHIP DOSSIER — TEAM JUNOON*",
+      "🏁 *SPONSORSHIP PROPOSAL — TEAM JUNOON*",
       "Race Pakistan '27 · Formula 1 in Schools",
       "",
       `*Placement:* ${selectedZone}`,
@@ -338,10 +338,35 @@ export default function ContactSection() {
                     <span className="font-[family-name:var(--font-heading)] text-xs tracking-wider text-white uppercase font-bold">Zone C · Rear Wing</span>
                     <span className="font-[family-name:var(--font-data)] text-[9px] text-red-500 font-bold uppercase">Aero</span>
                   </div>
-                  <span className="font-[family-name:var(--font-body)] text-[11px] text-zinc-400 font-light leading-snug">Trailing aerodynamic profile. Ideal for dominant brand logos.</span>
+                  <span className="font-[family-name:var(--font-body)] text-[11px] text-zinc-400 font-light leading-snug">Small-format mark. Wing chord is limited to 15–30 mm by the rulebook.</span>
                 </div>
               </div>
             </motion.div>
+
+            {/* Direct link to official proposal */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 bg-[#08080a] border border-zinc-800 text-[11px] font-[family-name:var(--font-data)]">
+              <span className="text-zinc-400">Evaluating terms before transmitting?</span>
+              <div className="flex items-center gap-3">
+                <a
+                  href="/docs/proposal.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red-500 hover:text-red-400 font-bold uppercase tracking-wider flex items-center gap-1"
+                >
+                  <span>Read 5-Page Proposal</span>
+                  <ArrowUpRight size={12} />
+                </a>
+                <span className="text-zinc-600">·</span>
+                <a
+                  href="/docs/team-junoon-sponsorship-proposal.pdf"
+                  download="Team-Junoon-Official-Sponsorship-Proposal.pdf"
+                  className="text-zinc-400 hover:text-white uppercase tracking-wider flex items-center gap-1"
+                >
+                  <span>PDF (541 KB)</span>
+                  <span className="text-red-500 font-bold">↓</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* RIGHT: THE BRUTALIST PIT WALL TERMINAL */}
@@ -374,7 +399,7 @@ export default function ContactSection() {
                 </button>
               </div>
             ) : (
-              <div className="relative bg-[#08080a] border border-zinc-700 p-6 sm:p-9 shadow-2xl">
+              <div className="relative liquid-glass p-6 sm:p-9">
                 {/* Red Corner Notches */}
                 <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-red-600" />
                 <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-red-600" />
@@ -400,7 +425,7 @@ export default function ContactSection() {
                     <BrutalistInput
                       id="name"
                       label="Primary Contact"
-                      placeholder="ENTER NAME (E.G. SARAH AHMED)"
+                      placeholder="ENTER FULL NAME"
                       required
                     />
 

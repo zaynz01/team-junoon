@@ -65,10 +65,10 @@ export default function HeroSection() {
           transition={{ duration: 0.7, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col sm:flex-row items-center gap-4"
         >
-          {/* Primary: Expanding Liquid Pill */}
+          {/* Primary: Expanding Liquid Glass Pill */}
           <button
             onClick={() => document.getElementById("sponsors")?.scrollIntoView({ behavior: "smooth" })}
-            className="group relative block h-[54px] w-[280px] rounded-full bg-white/[0.03] backdrop-blur-md border border-white/10 overflow-hidden cursor-pointer"
+            className="group relative block h-[54px] w-[280px] rounded-full bg-black/40 backdrop-blur-2xl border-t border-white/[0.22] border-l border-white/[0.08] border-r border-white/[0.06] border-b border-white/[0.02] shadow-[0_15px_35px_-10px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.15)] overflow-hidden cursor-pointer tactile-press"
           >
             {/* The expanding red circle */}
             <div className="absolute right-[3px] top-[3px] bottom-[3px] w-[46px] rounded-full bg-red-600 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-[calc(100%-6px)]" />

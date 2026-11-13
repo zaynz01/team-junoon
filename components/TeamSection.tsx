@@ -61,7 +61,7 @@ const members = [
     role: "Finance Lead",
     accent: "Commercials & Budget",
     quote:
-      "I manage the Rs 150,000 campaign budget. Sponsorship money isn’t free—it’s an investment. My job is to track every single rupee we spend on manufacturing, media, and logistics to ensure we never bleed cash, we stay under budget, and our partners actually get the ROI we promised them.",
+      "I own the campaign budget and report on it. Sponsorship money isn’t free—it’s an investment. My job is to track every single rupee we spend on manufacturing, media, and logistics to ensure we never bleed cash, we stay under budget, and our partners actually get the ROI we promised them.",
     photo: "/team/rayyan.jpg",
     amberAccent: true,
   },
@@ -189,15 +189,20 @@ function DriverCard({ member, index, isInView, reduced }: { member: typeof membe
         </span>
       </div>
 
-      {/* Name + Role + Quote strip */}
-      <div className="relative z-20 px-6 pb-6 pt-12 flex flex-col justify-end">
-        <div className="font-[family-name:var(--font-heading)] font-semibold text-[10px] tracking-[0.35em] uppercase mb-1.5 transition-colors duration-300" style={{ color: hot ? accentColor : `${accentColor}88` }}>
-          {member.role}
+      {/* Name + Role + Quote strip (FIA Constructor Paddock Credential Pass) */}
+      <div className="relative z-20 m-3 p-5 liquid-glass flex flex-col justify-end">
+        <div className="flex items-center justify-between mb-1.5">
+          <div className="font-[family-name:var(--font-heading)] font-semibold text-[10px] tracking-[0.35em] uppercase transition-colors duration-300" style={{ color: hot ? accentColor : `${accentColor}cc` }}>
+            {member.role}
+          </div>
+          <span className="font-[family-name:var(--font-data)] text-[8px] text-zinc-500 uppercase tracking-widest">
+            HB-F1 // PADDOCK
+          </span>
         </div>
         <h3 className="font-[family-name:var(--font-display)] font-bold text-white uppercase text-2xl md:text-3xl tracking-tight leading-none mb-3">
           {member.name}
         </h3>
-        <div className="pt-3 border-t border-white/[0.08] relative">
+        <div className="pt-2.5 border-t border-white/[0.08] relative">
           <p className="font-[family-name:var(--font-body)] text-[11px] sm:text-xs leading-relaxed text-zinc-300 font-light italic">
             &ldquo;{member.quote}&rdquo;
           </p>

@@ -2,18 +2,20 @@
 
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Flag, Gauge, Users, Handshake } from "lucide-react";
+import { ArrowUpRight, Flag, Gauge, Users, Award, Handshake } from "lucide-react";
 
 const desktopLinks = [
   { label: "Mission", href: "#mission" },
   { label: "Engineering", href: "#engineering" },
   { label: "Team", href: "#team" },
+  { label: "Sponsors", href: "#sponsors" },
 ];
 
 const mobileLinks = [
   { label: "Mission", href: "#mission", icon: Flag },
   { label: "Tech", href: "#engineering", icon: Gauge },
   { label: "Team", href: "#team", icon: Users },
+  { label: "Sponsors", href: "#sponsors", icon: Award },
   { label: "Partner", href: "#contact", icon: Handshake },
 ];
 
@@ -31,7 +33,7 @@ export default function Navbar() {
       if (isClickScrollingRef.current) return;
 
       // Scroll Spy Logic
-      const sections = ["#hero", "#mission", "#engineering", "#team", "#contact"];
+      const sections = ["#hero", "#mission", "#engineering", "#team", "#sponsors", "#contact"];
       let currentSection = "";
       
       for (const section of sections) {
@@ -144,44 +146,57 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA & Socials */}
-          <div className="flex items-center gap-5">
-            <a
-              href="https://instagram.com/teamjunoon.hb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 font-[family-name:var(--font-heading)] font-semibold text-[11px] tracking-[0.35em] uppercase text-white hover:text-red-500 transition-colors duration-200 active:opacity-60 group"
-              aria-label="Instagram @teamjunoon.hb"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-zinc-500 group-hover:text-red-500 transition-colors duration-200"
+          {/* Streamlined Top-Right Telemetry Capsule */}
+          <div className="flex items-center">
+            <div className="flex items-center bg-[#07070a]/90 backdrop-blur-md border border-white/[0.08] hover:border-zinc-600 rounded-full p-1 pl-3.5 pr-1.5 transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
+              {/* Official Proposal Link */}
+              <a
+                href="/docs/proposal.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 font-[family-name:var(--font-data)] text-[10px] tracking-widest uppercase text-zinc-300 hover:text-white transition-colors py-1 pr-3 border-r border-white/[0.08] group"
+                aria-label="Official Sponsorship Proposal"
+                title="Review Official Sponsorship Proposal"
               >
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-              @teamjunoon.hb
-              <ArrowUpRight
-                size={13}
-                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 text-zinc-500 group-hover:text-red-500"
-              />
-            </a>
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse shadow-[0_0_8px_rgba(220,38,38,0.8)]" />
+                <span className="font-bold">Proposal</span>
+                <ArrowUpRight size={11} className="text-zinc-500 group-hover:text-red-500 transition-colors" />
+              </a>
+
+              {/* Instagram Icon Trigger */}
+              <a
+                href="https://instagram.com/teamjunoon.hb"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-all duration-200 ml-1 group"
+                aria-label="Instagram @teamjunoon.hb"
+                title="@teamjunoon.hb on Instagram"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="group-hover:text-red-500 transition-colors"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </nav>
 
       {/* ─── MOBILE BOTTOM NAV (Fluid Mechanical Pill Dock) ─── */}
       <nav className="lg:hidden fixed bottom-6 left-0 right-0 z-50 flex justify-center pointer-events-none px-4">
-        <div className="w-max mx-auto bg-[#050507]/80 backdrop-blur-[24px] saturate-[180%] border border-white/[0.08] rounded-full p-1.5 flex items-center gap-1 shadow-[0_8px_32px_rgba(0,0,0,0.6)] pointer-events-auto">
+        <div className="w-max mx-auto bg-[#08090f]/90 backdrop-blur-[24px] saturate-[180%] border-t border-white/[0.22] border-l border-white/[0.1] border-r border-white/[0.08] border-b border-white/[0.04] rounded-full p-1.5 flex items-center gap-1 shadow-[0_12px_40px_rgba(0,0,0,0.8),inset_0_1px_1px_0_rgba(255,255,255,0.15)] pointer-events-auto">
           {mobileLinks.map((l) => {
             const Icon = l.icon;
             const isActive = activeTab === l.href;

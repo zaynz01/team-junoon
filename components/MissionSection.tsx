@@ -14,32 +14,53 @@ const StatCard = ({
     initial={prefersReduced ? false : { opacity: 0, y: 20 }}
     animate={isInView ? { opacity: 1, y: 0 } : {}}
     transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-    className="relative flex flex-col justify-between p-6 h-[170px] overflow-hidden carbon-fiber"
-    style={{
-      background: highlight ? "rgba(220,38,38,0.07)" : amber ? "rgba(180,83,9,0.05)" : "rgba(255,255,255,0.02)",
-      border: highlight ? "1px solid rgba(220,38,38,0.2)" : amber ? "1px solid rgba(180,83,9,0.15)" : "1px solid rgba(255,255,255,0.04)",
-    }}
+    className={`group relative flex flex-col justify-between p-6 h-[175px] overflow-hidden transition-all duration-300 ${
+      highlight
+        ? "liquid-glass-red hover:shadow-[0_25px_60px_rgba(220,38,38,0.4)]"
+        : amber
+        ? "bg-gradient-to-b from-[#22150a]/90 via-[#0e0c12]/95 to-[#06060a]/98 backdrop-blur-2xl border-t border-amber-400/50 border-l border-amber-500/30 border-r border-white/10 border-b border-white/5 shadow-[0_25px_50px_-15px_rgba(245,158,11,0.25),inset_0_1px_1px_0_rgba(251,191,36,0.3)] hover:shadow-[0_25px_60px_rgba(245,158,11,0.35)]"
+        : "liquid-glass hover:border-white/30"
+    }`}
   >
-    <div className="absolute top-0 left-0 w-3 h-3 border-t border-l" style={{ borderColor: highlight ? "#dc2626" : amber ? "#b45309" : "rgba(63,63,70,0.5)" }} />
-    <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r" style={{ borderColor: highlight ? "#dc2626" : amber ? "#b45309" : "rgba(63,63,70,0.5)" }} />
+    {/* Directional Specular Corner Hairlines */}
+    <div className={`absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 transition-colors ${
+      highlight ? "border-red-600" : amber ? "border-amber-500" : "border-zinc-500 group-hover:border-white/60"
+    }`} />
+    <div className={`absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 transition-colors ${
+      highlight ? "border-red-600" : amber ? "border-amber-500" : "border-zinc-700 group-hover:border-zinc-500"
+    }`} />
 
-    <div className="flex justify-between items-center">
-      <span className="font-[family-name:var(--font-data)] text-[9px] tracking-[0.3em] uppercase" style={{ color: highlight ? "#f87171" : amber ? "#d97706" : "#52525b" }}>
-        {label}
+    {/* Header / Substrate Tag */}
+    <div className="flex justify-between items-center z-10">
+      <div className="flex items-center gap-2">
+        <div className={`w-1.5 h-1.5 rounded-full ${
+          highlight
+            ? "bg-red-500 animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.9)]"
+            : amber
+            ? "bg-amber-500 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.9)]"
+            : "bg-zinc-600"
+        }`} />
+        <span className="font-[family-name:var(--font-data)] text-[9px] tracking-[0.3em] uppercase font-bold text-zinc-400 group-hover:text-zinc-200 transition-colors">
+          {label}
+        </span>
+      </div>
+      <span className="font-[family-name:var(--font-data)] text-[8px] text-zinc-600 uppercase tracking-widest hidden sm:inline">
+        // TELEMETRY
       </span>
-      {(highlight || amber) && (
-        <div className="w-1 h-1 rounded-full animate-pulse" style={{ background: highlight ? "#ef4444" : "#d97706" }} />
-      )}
     </div>
 
-    <div>
-      <div className="font-[family-name:var(--font-display)] font-bold tracking-tighter" style={{ fontSize: "clamp(2.2rem,4vw,3.2rem)", color: highlight ? "#fff" : amber ? "#fbbf24" : "#a1a1aa" }}>
+    {/* Instrument Readout */}
+    <div className="z-10 mt-auto">
+      <div className="font-[family-name:var(--font-display)] font-bold tracking-tight text-white" style={{ fontSize: "clamp(2.4rem,4.2vw,3.4rem)", lineHeight: 0.9 }}>
         {value}
       </div>
-      <div className="font-[family-name:var(--font-data)] text-[9px] uppercase tracking-widest mt-1" style={{ color: highlight ? "#fca5a5" : amber ? "#d97706" : "#3f3f46" }}>
+      <div className="font-[family-name:var(--font-data)] text-[9.5px] uppercase tracking-wider mt-2 font-medium" style={{ color: highlight ? "#f87171" : amber ? "#fbbf24" : "#a1a1aa" }}>
         {sub}
       </div>
     </div>
+
+    {/* Subtle Carbon Weave Back-Layer */}
+    <div className="absolute inset-0 carbon-fiber opacity-40 pointer-events-none z-0" />
   </motion.div>
 );
 
@@ -138,7 +159,7 @@ export default function MissionSection() {
                 02 // The Grind · Zero Off-The-Shelf
               </div>
               <p className="font-[family-name:var(--font-body)] text-xs md:text-sm text-zinc-300 leading-relaxed font-light">
-                We don&apos;t buy off-the-shelf solutions. We design our aerodynamics in virtual wind tunnels. We machine our car bodies out of solid blocks. We 3D-print our own wings, source our own bearings, and shoot our own commercial-grade video content. We are out in the heat pitching to real companies, locking in sponsorships, and managing a Rs 150,000 budget to fund the entire operation ourselves.
+                We don&apos;t buy off-the-shelf solutions. We design our aerodynamics in virtual wind tunnels. We machine our car bodies out of solid blocks. We 3D-print our own wings, source our own bearings, and shoot our own commercial-grade video content. We are out pitching real companies and building a Rs 150,000 campaign budget, anchored by our Founding Partner Highbrow College, with the balance to come from corporate partners.
               </p>
             </motion.div>
 
@@ -147,36 +168,36 @@ export default function MissionSection() {
               initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="p-5 rounded-lg bg-zinc-950/70 border border-white/[0.06] flex flex-col gap-4"
+              className="p-6 bg-[#06070a]/85 backdrop-blur-2xl border-t border-white/[0.14] border-l border-white/[0.06] border-r border-white/[0.04] border-b border-white/[0.02] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col gap-4 relative overflow-hidden"
             >
               <div className="flex items-center justify-between">
-                <span className="font-[family-name:var(--font-data)] text-[9px] tracking-[0.35em] uppercase text-zinc-400">
+                <span className="font-[family-name:var(--font-data)] text-[9px] tracking-[0.35em] uppercase text-zinc-400 font-bold">
                   03 // Dual Targets · Race Pakistan &apos;27
                 </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse shadow-[0_0_8px_rgba(220,38,38,0.8)]" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-3.5 rounded bg-black/50 border border-red-600/20">
-                  <div className="font-[family-name:var(--font-heading)] text-[10px] tracking-[0.2em] uppercase text-red-400 font-semibold mb-1">
+                <div className="p-4 bg-[#030305]/90 border-t border-red-500/30 border-l border-red-600/20 border-r border-white/[0.04] border-b border-white/[0.02] shadow-inner">
+                  <div className="font-[family-name:var(--font-heading)] text-[10.5px] tracking-[0.2em] uppercase text-red-400 font-bold mb-1.5">
                     On The Track // Pure Velocity
                   </div>
                   <p className="font-[family-name:var(--font-body)] text-xs text-zinc-300 leading-relaxed font-light">
-                    Engineer a miniature CO&#x2082;-powered Formula 1 car designed to cover a 20-metre track in around one second.
+                    Engineer a miniature CO&#x2082;-powered Formula 1 car aiming to cover a 20-metre track in around one second.
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded bg-black/50 border border-amber-600/20">
-                  <div className="font-[family-name:var(--font-heading)] text-[10px] tracking-[0.2em] uppercase text-amber-400 font-semibold mb-1">
+                <div className="p-4 bg-[#030305]/90 border-t border-amber-500/30 border-l border-amber-600/20 border-r border-white/[0.04] border-b border-white/[0.02] shadow-inner">
+                  <div className="font-[family-name:var(--font-heading)] text-[10.5px] tracking-[0.2em] uppercase text-amber-400 font-bold mb-1.5">
                     Off The Track // Media Machine
                   </div>
                   <p className="font-[family-name:var(--font-body)] text-xs text-zinc-300 leading-relaxed font-light">
-                    Build a commercial brand commanding 17,000+ views in hours, delivering massive value to real-world corporate partners.
+                    Build a commercial brand commanding 180,000+ total views, delivering massive value to real-world corporate partners.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 text-center sm:text-left border-t border-white/[0.05]">
+              <div className="pt-2 text-center sm:text-left border-t border-white/[0.06]">
                 <p className="font-[family-name:var(--font-heading)] text-xs md:text-sm tracking-wide text-white uppercase font-bold">
                   We aren&apos;t just here to compete. <span className="text-red-500">We are here to set the benchmark.</span>
                 </p>
@@ -184,10 +205,10 @@ export default function MissionSection() {
             </motion.div>
 
             <div className="grid grid-cols-2 gap-3 mt-2">
-              <StatCard label="Track Velocity" value="~1.0s" sub="20-Metre Sprint" delay={0.45} isInView={isInView} prefersReduced={!!prefersReduced} highlight />
-              <StatCard label="Precision" value="1:20" sub="CO₂ Scale Chassis" delay={0.55} isInView={isInView} prefersReduced={!!prefersReduced} />
-              <StatCard label="Media Reach" value="17K+" sub="Views In Hours" delay={0.65} isInView={isInView} prefersReduced={!!prefersReduced} highlight />
-              <StatCard label="Budget" value="₨ 150K" sub="Self-Funded & Backed" delay={0.75} isInView={isInView} prefersReduced={!!prefersReduced} amber />
+              <StatCard label="Target Time" value="~1.0s" sub="20-Metre Sprint (Target)" delay={0.45} isInView={isInView} prefersReduced={!!prefersReduced} highlight />
+              <StatCard label="Scale" value="1:20" sub="CO₂ Scale Chassis" delay={0.55} isInView={isInView} prefersReduced={!!prefersReduced} />
+              <StatCard label="Media Reach" value="180K+" sub="Total Views (Verified)" delay={0.65} isInView={isInView} prefersReduced={!!prefersReduced} highlight />
+              <StatCard label="Campaign Target" value="₨ 150K" sub="Founding Partner: Highbrow" delay={0.75} isInView={isInView} prefersReduced={!!prefersReduced} amber />
             </div>
           </div>
 

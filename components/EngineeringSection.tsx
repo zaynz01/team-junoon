@@ -111,7 +111,7 @@ export default function EngineeringSection() {
             <span className="font-[family-name:var(--font-heading)] text-[10px] text-zinc-500 tracking-[0.4em] uppercase">Engineering // Telemetry</span>
           </div>
           <div className="hidden sm:flex items-center gap-2">
-            <span className="font-[family-name:var(--font-data)] text-[9px] text-zinc-600 tracking-[0.3em]">SYS.ONLINE</span>
+            <span className="font-[family-name:var(--font-data)] text-[9px] text-zinc-500 tracking-[0.3em]">TELEMETRY ACTIVE</span>
             <motion.div animate={{ opacity: [1, 0.1, 1] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }} className="w-2 h-2 rounded-full bg-red-600" style={{ boxShadow: "0 0 8px rgba(220,38,38,0.8)" }} />
           </div>
         </motion.div>
@@ -135,8 +135,7 @@ export default function EngineeringSection() {
             initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="lg:col-span-8 relative overflow-hidden carbon-fiber h-[420px] sm:h-[440px]"
-            style={{ background: "#040a14", border: "1px solid rgba(220,38,38,0.1)" }}
+            className="lg:col-span-8 relative overflow-hidden h-[420px] sm:h-[440px] bg-[#040810]/80 backdrop-blur-2xl border-t border-red-500/30 border-l border-red-600/15 border-r border-white/[0.04] border-b border-white/[0.02] shadow-[0_25px_50px_-15px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)]"
           >
             <CornerBrackets color="rgba(220,38,38,0.2)" />
 
@@ -146,8 +145,8 @@ export default function EngineeringSection() {
               <span className="font-[family-name:var(--font-data)] text-[9px] text-zinc-400 tracking-[0.25em] uppercase">Aerodynamic Profile // CFD</span>
             </div>
             <div className="absolute top-5 right-6 z-20 hidden sm:block text-right">
-              <div className="font-[family-name:var(--font-data)] text-[8px] text-zinc-600 tracking-widest">Cd: 0.24 · Cl: −1.8</div>
-              <div className="font-[family-name:var(--font-data)] text-[8px] tracking-widest mt-1" style={{ color: "#b45309" }}>FLOW: LAMINAR</div>
+              <div className="font-[family-name:var(--font-data)] text-[8px] text-zinc-400 tracking-widest uppercase">Virtual Wind Tunnel</div>
+              <div className="font-[family-name:var(--font-data)] text-[8px] tracking-widest mt-1 text-red-500 uppercase">Airflow Modeling</div>
             </div>
 
             {/* Responsive blueprint car presentation */}
@@ -191,10 +190,10 @@ export default function EngineeringSection() {
             {/* Bottom overlay */}
             <div className="absolute bottom-0 left-0 right-0 px-6 pb-6 z-30" style={{ background: "linear-gradient(to top, #040a14 65%, transparent)" }}>
               <h3 className="font-[family-name:var(--font-display)] font-bold text-white uppercase text-2xl sm:text-3xl lg:text-4xl" style={{ letterSpacing: "-0.02em" }}>
-                CFD Optimized
+                Aerodynamic Design
               </h3>
-              <p className="font-[family-name:var(--font-body)] text-zinc-400 text-xs font-light max-w-sm mt-1">
-                Every surface computed. Every gram of drag eliminated. At 1:20 scale, the physics are exact.
+              <p className="font-[family-name:var(--font-body)] text-zinc-400 text-xs font-light max-w-md mt-1">
+                We design in 3D CAD and machine the body from the official foam block on a CNC router. Simulation results and measurements are posted as we produce them.
               </p>
             </div>
           </motion.div>
@@ -202,24 +201,26 @@ export default function EngineeringSection() {
           {/* RIGHT STACK: 3 data panels */}
           <div className="lg:col-span-4 flex flex-col gap-4 lg:h-[440px]">
 
-            {/* CNC Tolerances */}
+            {/* Official Foam Block */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, x: 20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="min-h-[125px] lg:min-h-0 flex-1 relative p-5 carbon-fiber flex flex-col justify-between overflow-hidden"
-              style={{ background: "#040a14", border: "1px solid rgba(255,255,255,0.04)" }}
+              className="min-h-[125px] lg:min-h-0 flex-1 relative p-5 liquid-glass flex flex-col justify-between overflow-hidden"
             >
               <CornerBrackets />
               <div className="flex items-center gap-2">
                 <Cpu size={12} className="text-zinc-600" />
-                <span className="font-[family-name:var(--font-data)] text-[8px] text-zinc-500 tracking-[0.25em] uppercase">CNC Machined</span>
+                <span className="font-[family-name:var(--font-data)] text-[8px] text-zinc-500 tracking-[0.25em] uppercase">Chassis Substrate</span>
               </div>
               <div>
-                <div className="font-[family-name:var(--font-display)] font-bold text-white tracking-tighter" style={{ fontSize: "clamp(1.6rem,3vw,2.5rem)" }}>
-                  &#177;0.1<span className="text-base text-red-500">mm</span>
+                <div className="font-[family-name:var(--font-display)] font-bold text-white tracking-tight text-xl sm:text-2xl uppercase">
+                  Official Foam Block
                 </div>
-                <div className="flex items-end gap-px h-5 mt-2">
+                <div className="font-[family-name:var(--font-data)] text-[9px] text-red-500 uppercase tracking-widest mt-1">
+                  CNC Router Machined
+                </div>
+                <div className="flex items-end gap-px h-3 mt-2">
                   {[...Array(18)].map((_, i) => (
                     <div key={i} className="flex-1" style={{
                       height: i === 8 ? "100%" : i === 7 || i === 9 ? "70%" : i % 4 === 0 ? "50%" : "25%",
@@ -235,8 +236,7 @@ export default function EngineeringSection() {
               initial={prefersReduced ? false : { opacity: 0, x: 20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="min-h-[125px] lg:min-h-0 flex-1 relative p-5 carbon-fiber flex flex-col justify-between overflow-hidden"
-              style={{ background: "#040a14", border: "1px solid rgba(255,255,255,0.04)" }}
+              className="min-h-[125px] lg:min-h-0 flex-1 relative p-5 liquid-glass flex flex-col justify-between overflow-hidden"
             >
               <CornerBrackets />
               <div className="flex items-center gap-2">
@@ -267,8 +267,7 @@ export default function EngineeringSection() {
               initial={prefersReduced ? false : { opacity: 0, x: 20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="min-h-[125px] lg:min-h-0 flex-1 relative p-5 carbon-fiber flex items-center justify-between overflow-hidden"
-              style={{ background: "#040a14", border: "1px solid rgba(255,255,255,0.04)" }}
+              className="min-h-[125px] lg:min-h-0 flex-1 relative p-5 liquid-glass flex items-center justify-between overflow-hidden"
             >
               <CornerBrackets />
               <div>
