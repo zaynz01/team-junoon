@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { tiers } from "@/content/tiers";
@@ -163,18 +164,29 @@ export default function SponsorsSection() {
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 z-10 mb-2">
-                <div>
-                  <h3 className="font-[family-name:var(--font-display)] font-black uppercase text-white tracking-tight text-2xl sm:text-3xl">
-                    Highbrow College
-                  </h3>
-                  <div className="font-[family-name:var(--font-heading)] text-xs text-amber-400/90 font-medium tracking-wider uppercase mt-0.5">
-                    Karachi Campus · Academic & Prototyping Foundation
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 z-10 mb-3">
+                <div className="flex flex-col gap-1.5">
+                  <Image
+                    src="/sponsors/hc-logo-yellow.png"
+                    alt="Highbrow College"
+                    width={220}
+                    height={72}
+                    className="h-11 sm:h-12 w-auto object-contain object-left"
+                    unoptimized
+                  />
+                  <div className="font-[family-name:var(--font-heading)] text-xs text-amber-400/90 font-medium tracking-wider uppercase">
+                    Karachi Campus · Academic &amp; Prototyping Foundation
                   </div>
                 </div>
-                <div className="font-[family-name:var(--font-data)] text-xs text-zinc-400 tracking-widest uppercase py-1 px-2.5 border border-white/10 bg-black/40">
-                  Principal Patron
-                </div>
+                <a
+                  href="https://highbrow.edu.pk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start sm:self-center inline-flex items-center gap-1.5 font-[family-name:var(--font-data)] text-[11px] text-zinc-300 hover:text-white tracking-wider uppercase py-1.5 px-3 border border-white/10 hover:border-amber-400/50 bg-black/40 transition-colors shrink-0"
+                >
+                  <span>highbrow.edu.pk</span>
+                  <ArrowUpRight size={12} className="text-amber-400" />
+                </a>
               </div>
 
               <p className="font-[family-name:var(--font-body)] text-xs sm:text-[13px] text-zinc-300 font-light leading-relaxed z-10 mt-2 mb-4">
@@ -193,6 +205,82 @@ export default function SponsorsSection() {
                 <div className="flex items-center gap-2">
                   <span className="text-amber-400 font-bold">✓</span>
                   <span>800+ Student Base</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* OFFICIAL BUILD PARTNER: TAG EDUCATORS (IN-KIND MANUFACTURING PLATE) */}
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.18 }}
+              className="group relative overflow-hidden flex flex-col p-6 sm:p-7 bg-gradient-to-br from-[#141020]/90 via-[#0a0914]/95 to-[#05060a]/98 backdrop-blur-2xl border-t border-purple-400/40 border-l border-purple-500/20 border-r border-white/10 border-b border-white/5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85),inset_0_1px_1px_0_rgba(192,132,252,0.18)]"
+            >
+              {/* Corner brackets in TAG violet */}
+              <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-purple-400/60" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-purple-400/60" />
+              <div className="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(ellipse_at_80%_0%,rgba(168,85,247,0.14)_0%,transparent_60%)]" />
+
+              <div className="flex flex-wrap justify-between items-center gap-3 mb-4 z-10">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.7)]" />
+                  <span className="font-[family-name:var(--font-data)] text-[10px] tracking-widest font-bold text-purple-300 uppercase">
+                    Official Build Partner // In-Kind Manufacturing
+                  </span>
+                </div>
+                <span className="font-[family-name:var(--font-data)] text-[9px] tracking-[0.2em] px-2.5 py-1 uppercase font-bold border border-purple-500/40 bg-purple-950/30 text-purple-300">
+                  Confirmed Partner
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 z-10 mb-3">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white p-1 shadow-[0_0_24px_rgba(168,85,247,0.22)] border border-white/20 overflow-hidden shrink-0 flex items-center justify-center">
+                    <Image
+                      src="/sponsors/tag-educators-logo.png"
+                      alt="TAG Educators"
+                      width={64}
+                      height={64}
+                      className="w-full h-full object-contain"
+                      unoptimized
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-[family-name:var(--font-display)] font-black uppercase text-white tracking-tight text-2xl sm:text-3xl">
+                      TAG Educators
+                    </h3>
+                    <div className="font-[family-name:var(--font-heading)] text-xs text-purple-300/90 font-medium tracking-wider uppercase mt-0.5">
+                      The Ark Global Educators · Cambridge IGCSE, O &amp; A Level
+                    </div>
+                  </div>
+                </div>
+                <a
+                  href="https://tageducators.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start sm:self-center inline-flex items-center gap-1.5 font-[family-name:var(--font-data)] text-[11px] text-zinc-300 hover:text-white tracking-wider uppercase py-1.5 px-3 border border-white/10 hover:border-purple-400/50 bg-black/40 transition-colors shrink-0"
+                >
+                  <span>tageducators.com</span>
+                  <ArrowUpRight size={12} className="text-purple-400" />
+                </a>
+              </div>
+
+              <p className="font-[family-name:var(--font-body)] text-xs sm:text-[13px] text-zinc-300 font-light leading-relaxed z-10 mt-1 mb-4">
+                TAG Educators is our Official Build Partner—fully funding and manufacturing both our main and backup CNC-machined Formula 1 cars out of pocket as in-kind support, alongside their live online Cambridge tutoring platform.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 z-10 pt-3 border-t border-white/[0.08] font-[family-name:var(--font-data)] text-[10px] text-zinc-400">
+                <div className="flex items-center gap-2">
+                  <span className="text-purple-400 font-bold">✓</span>
+                  <span>Main &amp; Backup Cars</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-purple-400 font-bold">✓</span>
+                  <span>Full In-Kind Build</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-purple-400 font-bold">✓</span>
+                  <span>Cambridge EdTech</span>
                 </div>
               </div>
             </motion.div>
